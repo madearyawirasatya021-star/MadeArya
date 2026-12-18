@@ -535,8 +535,14 @@ window.addEventListener("load", function() {
         document.getElementById("findingsInput").value = savedFindings;
         analyzeFindings();
     }
+   
+    // Memuat temuan utama dari data.js
+if (dataAwal.temuanUtama) {
+    document.getElementById("findingsInput").value =
+        dataAwal.temuanUtama.join("\n");
 
-    // Bukti tersimpan
+    analyzeFindings();
+}
     const savedEvidence = localStorage.getItem("evidence");
 
     if (savedEvidence) {
