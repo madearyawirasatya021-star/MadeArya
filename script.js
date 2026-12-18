@@ -533,13 +533,16 @@ window.addEventListener("load", function() {
     }
 
     // Memuat temuan utama
-const savedFindings = localStorage.getItem("findings");
+// Memuat temuan utama dari data.js
 const findingsInput = document.getElementById("findingsInput");
 
-if (savedFindings && savedFindings.trim() !== "") {
-    findingsInput.value = savedFindings;
-} else if (dataAwal.temuanUtama) {
-    findingsInput.value = dataAwal.temuanUtama.join("\n");
+if (dataAwal.buktiKomentar && dataAwal.buktiKomentar.length > 0) {
+    findingsInput.value = dataAwal.buktiKomentar
+        .map(item => item.teks.replace(/\r?\n/g, " ").trim())
+        .filter(teks => teks && teks.trim() !== "")
+        .join("\n");
+
+    localStorage.setItem("findings", findingsInput.value);
 }
 
 if (findingsInput.value.trim() !== "") {
