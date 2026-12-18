@@ -187,7 +187,7 @@ function classifyTheme(comment) {
 // ==============================
 
 function analyzeFindings() {
-   const input = document.getElementById("evidenceInput").value;
+   const input = document.getElementById("findingsInput").value;
 
 const findings = input
     .trim()
