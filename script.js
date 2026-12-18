@@ -373,8 +373,7 @@ function showEvidence() {
     const evidenceList = document.getElementById("evidenceResults");
 
     const comments = evidenceInput.value
-    .trim()
-    .split(/\n(?=\s*\d+\s*[.)])/)
+    .split(/\r?\n/)
     .map(comment => comment.trim())
     .filter(comment => comment !== "");
 
