@@ -368,30 +368,42 @@ function showThemes() {
 // ==============================
 
 function showEvidence() {
-    const input = document.getElementById("evidenceInput").value;
+    const evidenceInput = document.getElementById("evidenceInput");
+    const evidenceList = document.getElementById("evidenceResults");
 
-    const evidence = input
+    const comments = evidenceInput.value
         .split("\n")
-        .map(item => item.trim())
-        .filter(item => item.length > 0);
+        .map(comment => comment.trim())
+        .filter(comment => comment !== "");
 
-    const container = document.getElementById("evidenceResults");
-    container.innerHTML = "";
+    localStorage.setItem("evidence", evidenceInput.value);
 
-    if (evidence.length === 0) {
-        container.innerHTML =
-            '<p class="empty-message">Belum ada bukti komentar yang dimasukkan.</p>';
+    evidenceList.innerHTML = "";
+
+    if (comments.length === 0) {
+        evidenceList.innerHTML = "<p>Belum ada bukti komentar.</p>";
         return;
     }
 
-    evidence.forEach((comment, index) => {
+    comments.forEach(comment => {
+        const sentiment = getSentiment(comment);
+
         const item = document.createElement("div");
         item.className = "evidence-item";
-        item.textContent = "Bukti " + (index + 1) + ": " + comment;
-        container.appendChild(item);
-    });
 
-    localStorage.setItem("evidence", input);
+        const commentText = document.createElement("span");
+        commentText.className = "evidence-text";
+        commentText.textContent = comment;
+
+        const label = document.createElement("span");
+        label.className = "sentiment-label label-" + sentiment.toLowerCase();
+        label.textContent = sentiment;
+
+        item.appendChild(commentText);
+        item.appendChild(label);
+
+        evidenceList.appendChild(item);
+    });
 }
 
 // ==============================
@@ -530,3 +542,30 @@ window.addEventListener("load", function() {
         showEvidence();
     }
 });
+
+function getSentiment(comment) {
+    const text = comment.toLowerCase();
+
+    const positiveWords = [
+        "bagus", "keren", "suka", "menarik",
+        "mantap", "hebat", "bermanfaat",
+        "terbaik", "senang", "luar biasa"
+    ];
+
+    const negativeWords = [
+    "buruk", "jelek", "kecewa", "bosan",
+    "kurang", "tidak suka", "mengecewakan",
+    "susah", "lambat", "parah",
+    "tidak bagus", "tidak jelas",
+    "membosankan", "tidak menarik",
+    "gagal", "sulit", "lama"
+];
+
+    const positive = positiveWords.some(word => text.includes(word));
+    const negative = negativeWords.some(word => text.includes(word));
+
+    if (positive && !negative) return "Positif";
+    if (negative && !positive) return "Negatif";
+
+    return "Netral";
+}

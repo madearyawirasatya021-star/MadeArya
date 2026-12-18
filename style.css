@@ -444,3 +444,43 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+.evidence-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+}
+
+.evidence-text {
+    flex: 1;
+    color: #333;
+}
+
+.sentiment-label {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.label-positif {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.label-netral {
+    background: #fef3c7;
+    color: #a16207;
+}
+
+.label-negatif {
+    background: #fee2e2;
+    color: #b91c1c;
+}
