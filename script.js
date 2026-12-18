@@ -553,7 +553,7 @@ if (savedEvidence && savedEvidence.trim() !== "") {
     evidenceInput.value = savedEvidence;
 } else if (dataAwal.buktiKomentar) {
     evidenceInput.value = dataAwal.buktiKomentar
-        .map(item => item.teks)
+        .map(item => item.teks.replace(/\r?\n/g, " ").trim())
         .join("\n");
 }
 
