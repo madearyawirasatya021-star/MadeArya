@@ -1,12 +1,13 @@
 const dataAwal = {
-    statistikkonten: {
+    statistikKonten: {
     views: 653,
     likes: 66,
     comments: 41,
     shares: 66,
     favorites: 0,
   },
-    temuanUtamakomentar: [
+
+    temuanUtama: [
     "1. Temuan komentar pertama",
     "2. Temuan komentar kedua",
     "3. Temuan komentar ketiga",

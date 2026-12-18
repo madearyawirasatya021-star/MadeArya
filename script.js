@@ -512,11 +512,17 @@ window.addEventListener("load", function() {
     );
 
     if (savedStats && savedStats.length === 4) {
-        document.getElementById("like").value = savedStats[0];
-        document.getElementById("komen").value = savedStats[1];
-        document.getElementById("share").value = savedStats[2];
-        document.getElementById("favorit").value = savedStats[3];
-    }
+    document.getElementById("like").value = savedStats[0];
+    document.getElementById("komen").value = savedStats[1];
+    document.getElementById("share").value = savedStats[2];
+    document.getElementById("favorit").value = savedStats[3];
+
+} else if (dataAwal.statistikKonten) {
+    document.getElementById("like").value = dataAwal.statistikKonten.likes;
+    document.getElementById("komen").value = dataAwal.statistikKonten.comments;
+    document.getElementById("share").value = dataAwal.statistikKonten.shares;
+    document.getElementById("favorit").value = dataAwal.statistikKonten.favorites;
+}
 
     updateStats();
 
