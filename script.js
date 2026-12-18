@@ -187,12 +187,13 @@ function classifyTheme(comment) {
 // ==============================
 
 function analyzeFindings() {
-    const input = document.getElementById("findingsInput").value;
+   const input = document.getElementById("evidenceInput").value;
 
-    const findings = input
-        .split("\n")
-        .map(item => item.trim())
-        .filter(item => item.length > 0);
+const findings = input
+    .trim()
+    .split(/\n(?=\s*\d+\s*[.)])/)
+    .map(item => item.trim())
+    .filter(item => item.length > 0);
 
     if (findings.length === 0) {
         alert("Masukkan temuan utama komentar terlebih dahulu.");
@@ -237,7 +238,7 @@ function analyzeFindings() {
     showThemes();
     showConclusion(positive, neutral, negative, findings.length);
 
-    localStorage.setItem("findings", input);
+    localStorage.setItem("evidence", input);
 }
 
 // ==============================
@@ -545,28 +546,5 @@ window.addEventListener("load", function() {
 });
 
 function getSentiment(comment) {
-    const text = comment.toLowerCase();
-
-    const positiveWords = [
-        "bagus", "keren", "suka", "menarik",
-        "mantap", "hebat", "bermanfaat",
-        "terbaik", "senang", "luar biasa"
-    ];
-
-    const negativeWords = [
-    "buruk", "jelek", "kecewa", "bosan",
-    "kurang", "tidak suka", "mengecewakan",
-    "susah", "lambat", "parah",
-    "tidak bagus", "tidak jelas",
-    "membosankan", "tidak menarik",
-    "gagal", "sulit", "lama"
-];
-
-    const positive = positiveWords.some(word => text.includes(word));
-    const negative = negativeWords.some(word => text.includes(word));
-
-    if (positive && !negative) return "Positif";
-    if (negative && !positive) return "Negatif";
-
-    return "Netral";
+    return classifySentiment(comment);
 }
