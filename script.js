@@ -237,7 +237,7 @@ const findings = input
     showThemes();
     showConclusion(positive, neutral, negative, findings.length);
 
-    localStorage.setItem("evidence", input);
+   localStorage.setItem("findings", input);
 }
 
 // ==============================
@@ -532,14 +532,13 @@ window.addEventListener("load", function() {
         previewVideo();
     }
 
-    // Memuat temuan utama
-// Memuat temuan utama dari data.js
+ // Memuat temuan utama dari data.js
 const findingsInput = document.getElementById("findingsInput");
 
 if (dataAwal.buktiKomentar && dataAwal.buktiKomentar.length > 0) {
     findingsInput.value = dataAwal.buktiKomentar
         .map(item => item.teks.replace(/\r?\n/g, " ").trim())
-        .filter(teks => teks && teks.trim() !== "")
+        .filter(teks => teks !== "")
         .join("\n");
 
     localStorage.setItem("findings", findingsInput.value);
@@ -548,6 +547,8 @@ if (dataAwal.buktiKomentar && dataAwal.buktiKomentar.length > 0) {
 if (findingsInput.value.trim() !== "") {
     analyzeFindings();
 }
+
+
  const savedEvidence = localStorage.getItem("evidence");
 const evidenceInput = document.getElementById("evidenceInput");
 
