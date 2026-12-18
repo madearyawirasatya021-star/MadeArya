@@ -190,8 +190,7 @@ function analyzeFindings() {
    const input = document.getElementById("findingsInput").value;
 
 const findings = input
-    .trim()
-    .split(/\n(?=\s*\d+\s*[.)])/)
+    .split(/\r?\n/)
     .map(item => item.trim())
     .filter(item => item.length > 0);
 
