@@ -44,7 +44,7 @@ const dataAwal = {
     "34. Temuan komentar ketiga puluh empat"
 ],
 
-  komentar: [
+    buktiKomentar: [
     { id: 1, teks: "jangan buang sampah sembarngan ges" },
     { id: 2, teks: "salah satu contoh kepedulian masyarakat tentang pentingnya menjaga lingkungan" },
     { id: 3, teks: "sungguh memotivasi" },

@@ -547,12 +547,22 @@ if (savedFindings && savedFindings.trim() !== "") {
 if (findingsInput.value.trim() !== "") {
     analyzeFindings();
 }
-    const savedEvidence = localStorage.getItem("evidence");
+ const savedEvidence = localStorage.getItem("evidence");
+const evidenceInput = document.getElementById("evidenceInput");
 
-    if (savedEvidence) {
-        document.getElementById("evidenceInput").value = savedEvidence;
-        showEvidence();
-    }
+if (savedEvidence && savedEvidence.trim() !== "") {
+    evidenceInput.value = savedEvidence;
+} else if (dataAwal.buktiKomentar) {
+    evidenceInput.value = dataAwal.buktiKomentar
+        .map(item => item.teks)
+        .join("\n");
+}
+
+if (evidenceInput.value.trim() !== "") {
+    showEvidence();
+}
+
+
 });
 
 function getSentiment(comment) {
