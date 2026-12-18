@@ -484,3 +484,27 @@ footer {
     background: #fee2e2;
     color: #b91c1c;
 }
+
+/* Memperbaiki tampilan komentar panjang */
+.evidence-item {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.evidence-text {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.7;
+}
+
+.sentiment-label {
+    flex-shrink: 0;
+}

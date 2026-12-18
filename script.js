@@ -372,9 +372,10 @@ function showEvidence() {
     const evidenceList = document.getElementById("evidenceResults");
 
     const comments = evidenceInput.value
-        .split("\n")
-        .map(comment => comment.trim())
-        .filter(comment => comment !== "");
+    .trim()
+    .split(/\n(?=\s*\d+\s*[.)])/)
+    .map(comment => comment.trim())
+    .filter(comment => comment !== "");
 
     localStorage.setItem("evidence", evidenceInput.value);
 
