@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Analisis TikTok</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2> TikTok Analytics</h2>
+        <p class="side-subtitle">Content Research Dashboard</p>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#video">Preview Video</a>
+            <a href="#statistik">Statistik Konten</a>
+            <a href="#temuan">Temuan Utama</a>
+            <a href="#sentimen">Analisis Sentimen</a>
+            <a href="#kualitatif">Analisis Kualitatif</a>
+            <a href="#tema">Kelompok Tema</a>
+            <a href="#bukti">Bukti Komentar</a>
+            <a href="#kesimpulan">Kesimpulan</a>
+        </nav>
+    </aside>
+
+    <main>
+        <header id="dashboard" class="page-header">
+            <div>
+                <p class="eyebrow">TIKTOK CONTENT RESEARCH</p>
+                <h1>Dashboard Analisis Konten</h1>
+                <p class="subtitle">
+                    Analisis performa video dan tanggapan audiens TikTok.
+                </p>
+            </div>
+            <div class="header-tag">Dashboard Interaktif</div>
+        </header>
+
+        <!-- PREVIEW VIDEO -->
+        <section id="video" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / VIDEO</p>
+                    <h2>Preview Video TikTok</h2>
+                </div>
+            </div>
+
+            <div class="input-row">
+                <input
+                    type="url"
+                    id="videoUrl"
+                    placeholder="Tempel link video TikTok di sini">
+                <button onclick="previewVideo()">Tampilkan Video</button>
+            </div>
+
+            <div id="videoPreview" class="video-preview">
+                <p>Preview video akan ditampilkan di sini.</p>
+            </div>
+        </section>
+
+        <!-- STATISTIK KONTEN -->
+        <section id="statistik" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">02 / PERFORMANCE</p>
+                    <h2>Statistik Konten</h2>
+                    <p class="description">
+                        Masukkan jumlah interaksi pada video TikTok.
+                    </p>
+                </div>
+            </div>
+
+            <div class="stats-input-grid">
+                <label>
+                    Like
+                    <input type="number" id="like" min="0" value="1250">
+                </label>
+                <label>
+                    Komentar
+                    <input type="number" id="komen" min="0" value="320">
+                </label>
+                <label>
+                    Share
+                    <input type="number" id="share" min="0" value="180">
+                </label>
+                <label>
+                    Favorit
+                    <input type="number" id="favorit" min="0" value="450">
+                </label>
+            </div>
+
+            <button onclick="updateStats()">Perbarui Statistik</button>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <span>Like</span>
+                    <strong id="totalLike">1.250</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Komentar</span>
+                    <strong id="totalKomen">320</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Share</span>
+                    <strong id="totalShare">180</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Favorit</span>
+                    <strong id="totalFavorit">450</strong>
+                </div>
+            </div>
+
+            <h3>Diagram Batang Statistik Konten</h3>
+            <div class="chart-box">
+                <canvas id="contentChart"></canvas>
+            </div>
+        </section>
+
+        <!-- TEMUAN UTAMA -->
+        <section id="temuan" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">03 / COMMENT FINDINGS</p>
+                    <h2>Temuan Utama Komentar</h2>
+                    <p class="description">
+                        Masukkan temuan atau isi komentar utama secara manual.
+                        Satu komentar atau temuan untuk setiap baris.
+                    </p>
+                </div>
+            </div>
+
+            <textarea id="findingsInput" rows="8"
+                placeholder="Contoh:
+Videonya sangat menarik dan informatif.
+Banyak penonton merasa informasi mudah dipahami.
+Sebagian penonton memberikan kritik terhadap isi video.
+Ada penonton yang memberikan tanggapan biasa saja."></textarea>
+
+            <div class="button-row">
+                <button onclick="analyzeFindings()">Analisis Temuan</button>
+                <button class="button-light" onclick="loadExample()">Gunakan Contoh</button>
+                <button class="button-danger" onclick="clearAnalysis()">Hapus Data Analisis</button>
+            </div>
+        </section>
+
+        <!-- SENTIMEN KUANTITATIF -->
+        <section id="sentimen" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">04 / QUANTITATIVE ANALYSIS</p>
+                    <h2>Analisis Sentimen Kuantitatif</h2>
+                    <p class="description">
+                        Hasil penghitungan otomatis berdasarkan temuan utama yang dimasukkan.
+                    </p>
+                </div>
+            </div>
+
+            <div class="sentiment-cards">
+                <div class="sentiment-card positive-card">
+                    <span>Positif</span>
+                    <strong id="positiveCount">0</strong>
+                    <small id="positivePercent">0%</small>
+                </div>
+                <div class="sentiment-card neutral-card">
+                    <span>Netral</span>
+                    <strong id="neutralCount">0</strong>
+                    <small id="neutralPercent">0%</small>
+                </div>
+                <div class="sentiment-card negative-card">
+                    <span>Negatif</span>
+                    <strong id="negativeCount">0</strong>
+                    <small id="negativePercent">0%</small>
+                </div>
+            </div>
+
+            <h3>Diagram Lingkaran Sentimen Komentar</h3>
+            <div class="chart-box pie-box">
+                <canvas id="sentimentChart"></canvas>
+            </div>
+        </section>
+
+        <!-- ANALISIS KUALITATIF -->
+        <section id="kualitatif" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">05 / QUALITATIVE ANALYSIS</p>
+                    <h2>Analisis Sentimen Kualitatif</h2>
+                </div>
+            </div>
+
+            <div id="qualitativeResult" class="result-box">
+                Analisis kualitatif akan muncul setelah temuan utama dianalisis.
+            </div>
+        </section>
+
+        <!-- KELOMPOK TEMA -->
+        <section id="tema" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">06 / THEMATIC ANALYSIS</p>
+                    <h2>Kelompok Tema dan Contoh Komentar</h2>
+                </div>
+            </div>
+
+            <div id="themeResults" class="theme-grid">
+                <p>Kelompok tema akan muncul setelah analisis dilakukan.</p>
+            </div>
+        </section>
+
+        <!-- BUKTI KOMENTAR -->
+        <section id="bukti" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">07 / COMMENT EVIDENCE</p>
+                    <h2>Contoh Bukti Komentar</h2>
+                    <p class="description">
+                        Masukkan komentar asli sebagai bukti pendukung analisis.
+                        Satu komentar untuk setiap baris.
+                    </p>
+                </div>
+            </div>
+
+            <textarea id="evidenceInput" rows="6"
+                placeholder="Contoh:
+Videonya bagus, penjelasannya mudah dimengerti.
+Saya berharap konten berikutnya lebih lengkap.
+Menurut saya videonya sudah cukup baik."></textarea>
+
+            <button onclick="showEvidence()">Tampilkan Bukti Komentar</button>
+
+            <div id="evidenceResults" class="evidence-list">
+                Belum ada bukti komentar yang ditampilkan.
+            </div>
+        </section>
+
+        <!-- KESIMPULAN -->
+        <section id="kesimpulan" class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">08 / CONCLUSION</p>
+                    <h2>Kesimpulan Analisis</h2>
+                </div>
+            </div>
+
+            <div id="conclusion" class="result-box">
+                Kesimpulan akan muncul setelah temuan utama dianalisis.
+            </div>
+        </section>
+
+        <footer>
+            Dashboard Analisis Konten TikTok
+        </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
